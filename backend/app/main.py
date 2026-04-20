@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
+from app.routes import router as api_router
 
 app = FastAPI(title="Lineup Lab", version=__version__)
 
@@ -22,4 +23,4 @@ def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
 
 
-# Routes for teams/roster/simulate/compare are registered in a later commit.
+app.include_router(api_router)
